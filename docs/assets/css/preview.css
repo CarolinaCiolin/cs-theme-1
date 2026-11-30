@@ -72,7 +72,8 @@ nav a{color:#6c6864}nav a:hover{color:var(--txt)}
 .hero{background:var(--paper);padding-bottom:clamp(64px,9vw,118px)}
 .hero::before{background:radial-gradient(circle,rgba(255,106,26,.13),transparent 62%)}
 h1{font-size:clamp(2.05rem,4.6vw,3.55rem);color:var(--txt)}
-h1 .hero-kicker{display:block;color:var(--ember);font-size:.42em;line-height:1.1;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.35rem}
+h1 .hero-kicker{display:block;color:#ff6a1a;font-size:.42em;line-height:1.1;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.35rem;font-weight:800;background:linear-gradient(135deg,#ff6a1a,#c2410c)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){h1 .hero-kicker{background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}}
 h1 strong{display:block;font:inherit;color:inherit}
 .hero .lead{color:#514d49;font-size:clamp(1rem,1.35vw,1.12rem)}
 .stats{border-top-color:#e7d9cd;color:#766f69}.stats b{color:var(--rust)}
@@ -281,8 +282,8 @@ details{border-bottom-color:#eadfd5}summary{color:var(--txt)}details p{color:#5b
 @media(prefers-reduced-motion:reduce){#erfahrung .tile{transition:none}#erfahrung .tile:hover{transform:none}}
 
 /* Round 6: responsive pricing, navigation and mobile flow. */
-.pricing-section .amt{display:flex;align-items:baseline;gap:.4em;flex-wrap:wrap;color:#b8420a}
-.pricing-section .amt small{margin-left:.1em;line-height:1.2;color:#b8420a}
+.pricing-section .amt,.analysis-price .amt{display:flex;align-items:baseline;gap:.4em;flex-wrap:wrap;color:#b8420a}
+.pricing-section .amt small,.analysis-price .amt small{margin-left:.1em;line-height:1.2;color:#b8420a}
 .pricing-section .plan.top .amt{color:#150a02}.pricing-section .plan.top .amt small{color:#45403b}
 .menu-cta{display:none}
 .desktop-cta{display:inline-flex}
