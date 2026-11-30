@@ -1,6 +1,6 @@
 .analysis-page{background:var(--paper);color:var(--txt)}
 .analysis-page .hero{background:var(--paper);color:var(--txt);padding-bottom:clamp(70px,9vw,124px)}
-.analysis-page .hero .wrap{grid-template-columns:1.2fr .8fr;grid-template-rows:auto auto;align-items:start}
+.analysis-page .hero .wrap{grid-template-columns:1.2fr .8fr;grid-template-rows:auto auto;column-gap:48px;row-gap:clamp(20px,2.5vw,32px);align-items:start}
 .analysis-page .analysis-hero-copy{grid-column:1;grid-row:1}
 .analysis-page .analysis-hero-placeholder{grid-column:2;grid-row:1}
 .analysis-page .hero-card{grid-column:1 / -1;grid-row:2}
@@ -9,8 +9,7 @@
 .analysis-page .hero-card p{color:#5b5651}
 .analysis-page .hero-card .btn{margin-top:0}
 .analysis-page .eyebrow{color:var(--ember);font:700 .85rem/1.2 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
-.analysis-page .hero .eyebrow{font-weight:600;background:linear-gradient(135deg,#ff6a1a,#c2410c)}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.analysis-page .hero .eyebrow{background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}}
+.analysis-page .hero-card h2.lead{font-size:clamp(1.36rem,3.04vw,2.16rem)}
 .analysis-page .analysis-hero-placeholder{aspect-ratio:4/3;min-height:320px;border:1px solid #eadfd5;border-radius:28px;background:radial-gradient(circle at 70% 35%,rgba(255,106,26,.2),transparent 34%),linear-gradient(145deg,#fff,#f4dfcc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 48px rgba(61,40,24,.12);display:grid;place-items:center;color:#8a6b59;font:700 .85rem Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .analysis-page .analysis-hero-placeholder span{border:1px dashed #c99c7d;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.55)}
 .analysis-page .benefits{background:var(--peach)}
