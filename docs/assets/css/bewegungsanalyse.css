@@ -47,8 +47,7 @@
 .analysis-page .process .booking-link{text-align:left}
 .analysis-page .process .booking-link .btn{margin-inline:0}
 .analysis-page .price-section{background:var(--paper)}
-.analysis-page .price-layout{display:grid;grid-template-columns:minmax(0,48fr) minmax(0,52fr);gap:clamp(28px,5vw,64px);align-items:start}
-.analysis-page .price-intro{padding-top:4px}
+.analysis-page .price-layout{display:grid;grid-template-columns:minmax(0,48fr) minmax(0,52fr);gap:clamp(28px,5vw,64px);align-items:center}
 .analysis-page .price-intro h2{margin-bottom:20px}
 .analysis-page .price-intro>p:last-child{max-width:52ch;color:#514d49}
 .analysis-page .analysis-price{width:100%;max-width:none;margin:0;background:#fff;border:2px solid var(--ember);border-radius:22px;padding:clamp(28px,5vw,48px);box-shadow:0 18px 38px rgba(255,106,26,.14)}
