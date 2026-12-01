@@ -51,7 +51,7 @@ blockquote p{margin:0;font-size:1.06rem;line-height:1.55}blockquote footer{font:
 .ct{display:grid;gap:8px;margin:18px 0 24px;font-weight:500}.ct a{color:var(--rust);text-decoration:none}
 details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font:700 1.08rem Archivo;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:4px;top:15px;font-size:1.9rem;color:var(--ember);transition:.25s}details[open] summary::after{transform:rotate(45deg)}details p{color:#c3c1bd;padding-bottom:20px}
 .cta{background:linear-gradient(135deg,#ff6a1a,#c2410c);color:#150a02;border-radius:28px;padding:clamp(30px,6vw,70px);display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.cta p{color:#2b1403}@media(max-width:860px){.cta{grid-template-columns:1fr}}
-.pricing-section{background:#161618;color:#ecebe8}.faq-wrap{max-width:none;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:clamp(28px,5vw,64px);align-items:start}.faq-wrap>.head{max-width:none;margin:0}.faq-wrap>details{grid-column:2}.faq-wrap>.faq-list{grid-column:2}.faq-wrap .faq-list details{grid-column:auto}.contact-section{padding-top:0}.steps.light{background:none}.form-intro{font-size:.95rem}.map-wrap{margin-top:40px}.booking-link{margin-top:32px}
+.pricing-section{background:#161618;color:#ecebe8}.faq-wrap{max-width:none;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:clamp(28px,5vw,64px);align-items:start}.faq-wrap>.head{max-width:none;margin:0;position:sticky;top:110px;align-self:start}.faq-wrap>.faq-list{grid-column:2;min-width:0}.faq-wrap .faq-list details{grid-column:auto}.contact-section{padding-top:0}.steps.light{background:none}.form-intro{font-size:.95rem}.map-wrap{margin-top:40px}.booking-link{margin-top:32px}
 footer.s{padding:36px 0 44px;color:var(--ash);font-size:.9rem;border-top:1px solid var(--line)}footer.s .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;display:none}.fab .btn{box-shadow:0 10px 30px rgba(0,0,0,.5)}@media(max-width:900px){.fab{display:block}}
 .rv{opacity:0;transform:translateY(22px);transition:.7s}.rv.on{opacity:1;transform:none}
@@ -320,5 +320,5 @@ details{border-bottom-color:#eadfd5}summary{color:var(--txt)}details p{color:#5b
   #biomechanik .two>svg{order:-1}
 }
 @media(max-width:560px){.ct a .email-text{display:grid;grid-template-columns:1fr;line-height:1.35}.ct a .email-text span{display:block}}
-@media(max-width:900px){.faq-wrap{grid-template-columns:1fr;gap:0}.faq-wrap>.head,.faq-wrap>details,.faq-wrap>.faq-list{grid-column:1}.faq-wrap>.head{margin-bottom:28px}}
+@media(max-width:900px){.faq-wrap{grid-template-columns:1fr;gap:0}.faq-wrap>.head,.faq-wrap>.faq-list{grid-column:1}.faq-wrap>.head{margin-bottom:28px;position:static}}
 @media(prefers-reduced-motion:reduce){.menu-toggle span{transition:none}}
