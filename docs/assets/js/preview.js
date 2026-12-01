@@ -9,13 +9,13 @@ function animateCount(el){var n=Number(el.dataset.n),value=statValue(el),start=p
 var co=null;
 if(reduceMotion){countEls.forEach(showCountFinal)}else if(typeof IntersectionObserver==='function'){try{co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||e.target.dataset.counted==='true')return;var el=e.target;co.unobserve(el);animateCount(el)})},{threshold:.35});countEls.forEach(function(el){statValue(el).textContent='0'});requestAnimationFrame(function(){countEls.forEach(function(el){if(el.dataset.counted==='true')return;co.observe(el);if(el.getBoundingClientRect().top<innerHeight&&el.getBoundingClientRect().bottom>0)setTimeout(function(){if(el.dataset.counted!=='true')showCountFinal(el)},2200)})})}catch(e){countEls.forEach(showCountFinal)}}else{countEls.forEach(showCountFinal)}
 $('.tb').forEach(function(b){b.onclick=function(){$('.tb').forEach(function(x){x.setAttribute('aria-selected',x==b)});$('.tp').forEach(function(p){p.classList.toggle('on',p.id==b.getAttribute('aria-controls'))})};b.onkeydown=function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowDown'&&e.key!=='ArrowLeft'&&e.key!=='ArrowUp')return;e.preventDefault();var i=$('.tb').indexOf(b),next=(i+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)+$('.tb').length)%$('.tb').length;$('.tb')[next].focus();$('.tb')[next].click()}});
-var tr=document.getElementById('tr'),sl=$('blockquote',tr),dt=document.getElementById('dt');
-sl.forEach(function(){dt.appendChild(document.createElement('i'))});
+var tr=document.getElementById('tr'),sl=tr?$('blockquote',tr):[],dt=document.getElementById('dt');
+if(tr&&sl.length&&dt){sl.forEach(function(){dt.appendChild(document.createElement('i'))});
 function cur(){var w=sl[0].offsetWidth+18;return Math.min(sl.length-1,Math.round(tr.scrollLeft/w))}
 function upd(){var c=cur();$('i',dt).forEach(function(d,i){d.classList.toggle('on',i==c)})}
 function go(d){var w=sl[0].offsetWidth+18,n=cur()+d;if(n<0)n=sl.length-1;if(n>=sl.length)n=0;tr.scrollTo({left:n*w,behavior:'smooth'})}
 tr.addEventListener('scroll',upd,{passive:true});upd();
-document.getElementById('pv').onclick=function(){go(-1)};document.getElementById('nx').onclick=function(){go(1)};
+document.getElementById('pv').onclick=function(){go(-1)};document.getElementById('nx').onclick=function(){go(1)};}
 $('.chip').forEach(function(c){c.onclick=function(){$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x==c)});$('.plan').forEach(function(p){p.hidden=c.dataset.f!='all'&&p.dataset.c!=c.dataset.f})}});
 $('details').forEach(function(d){d.addEventListener('toggle',function(){if(!d.open)return;$('details').forEach(function(other){if(other!==d)other.open=false})})});
 $('form.f').forEach(function(f){f.addEventListener('submit',function(ev){ev.preventDefault();var d=new FormData(f);location.href='mailto:biomechanik.wimmersberger@gmail.com?subject='+encodeURIComponent('Gratis-Coaching Anfrage')+'&body='+encodeURIComponent(d.get('m')+'\n\n'+d.get('n')+' ('+d.get('e')+')')})});
