@@ -120,6 +120,8 @@ h1 strong{display:block;font:inherit;color:inherit}
 .portrait-placeholder::before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:14%;top:12%;background:rgba(255,106,26,.16);box-shadow:0 0 0 28px rgba(255,106,26,.07),0 0 0 58px rgba(255,106,26,.035)}
 .portrait-placeholder span{position:relative;font:800 clamp(1.25rem,2.4vw,2rem)/1 Archivo;color:var(--rust);letter-spacing:-.03em}
 .location-section .map{min-height:360px;margin:0;box-shadow:0 8px 24px rgba(61,40,24,.05)}
+.location-address{margin:20px 0 0;line-height:1.55;color:#514d49}.location-address strong{display:block;font:800 1.05rem Archivo;color:var(--txt);margin-bottom:4px}
+.location-section .map{min-height:0;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:stretch;gap:12px}.location-section .map iframe{display:block;width:100%;height:360px;border:0;border-radius:22px;box-shadow:0 8px 24px rgba(61,40,24,.12)}.location-section .map-route{align-self:flex-start;color:var(--rust);font-size:.9rem;text-decoration:underline;text-underline-offset:3px}.location-section .map-route:hover,.location-section .map-route:focus-visible{color:var(--ember)}
 
 /* Claude step-card motion, kept subtle and stable in height. */
 .steps .st{transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .28s ease,background-color .28s ease}
