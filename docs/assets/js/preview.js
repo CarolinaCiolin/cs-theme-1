@@ -25,14 +25,7 @@ replaceContactIcons();
 function closeMobileMenu(){if(!menuToggle||!mobileMenu)return;mobileMenu.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Menü öffnen')}
 if(menuToggle&&mobileMenu){menuToggle.addEventListener('click',function(){var open=mobileMenu.classList.toggle('is-open');menuToggle.setAttribute('aria-expanded',open?'true':'false');menuToggle.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen')});mobileMenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMobileMenu)});addEventListener('keydown',function(e){if(e.key==='Escape')closeMobileMenu()})}
 
-/* Shared preview updates: Calendly is injected only where an approved placeholder exists. */
 (function(){
-  var placeholders=$('.calendly-placeholder');
-  if(placeholders.length){
-    var widget='<div class="calendly-inline-widget" data-url="https://calendly.com/biomechanik-wimmersberger?hide_landing_page_details=1&amp;hide_gdpr_banner=1" style="min-width:320px;height:700px;"></div>';
-    placeholders.forEach(function(el){el.outerHTML=widget});
-    if(!document.querySelector('script[data-calendly-widget]')){var script=document.createElement('script');script.type='text/javascript';script.src='https://assets.calendly.com/assets/external/widget.js';script.async=true;script.dataset.calendlyWidget='true';document.body.appendChild(script)}
-  }
   var root=document.querySelector('.logo'),blogHref=root&&root.getAttribute('href').indexOf('../')===0?'../blog/':'blog/';
   if(mobileMenu&&!Array.prototype.some.call(mobileMenu.querySelectorAll('a'),function(a){return a.textContent.trim()==='Blog'})){var li=document.createElement('li');li.innerHTML='<a href="'+blogHref+'">Blog</a>';mobileMenu.querySelector('ul').appendChild(li)}
   var footer=document.querySelector('.site-footer');
