@@ -90,8 +90,7 @@ nav a{color:#6c6864}nav a:hover{color:var(--txt)}
 .hero{background:var(--paper);padding-bottom:clamp(64px,9vw,118px)}
 .hero::before{background:radial-gradient(circle,rgba(255,106,26,.13),transparent 62%)}
 h1{font-size:clamp(2.05rem,4.6vw,3.55rem);color:var(--txt)}
-h1 .hero-kicker{display:block;color:#ff6a1a;font-size:.42em;line-height:1.1;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.35rem;font-weight:800;background:linear-gradient(135deg,#ff6a1a,#c2410c)}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){h1 .hero-kicker{background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}}
+h1 .hero-kicker{display:block;width:fit-content;max-width:100%;color:#ff6a1a;font-size:.42em;line-height:1.1;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.35rem;font-weight:800}
 h1 strong{display:block;font:inherit;color:inherit}
 .hero .lead{color:#514d49;font-size:clamp(1rem,1.35vw,1.12rem)}
 .stats{border-top-color:#e7d9cd;color:#766f69}.stats b{color:var(--rust)}
@@ -288,8 +287,7 @@ details{border-bottom-color:#eadfd5}summary{color:var(--txt)}details p{color:#5b
 /* Round 5: final preview-only visual refinements. */
 #kontakt.contact-section{background:var(--paper);color:var(--txt);padding-top:clamp(60px,8vw,110px)}
 .testimonial-stars{color:#ff6a1a;font-size:clamp(1.25rem,2vw,1.5rem);letter-spacing:.12em;line-height:1;margin-bottom:18px}
-.stats b{background:linear-gradient(135deg,#ff6a1a,#c2410c)}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.stats b{background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.stats b,h1 .hero-kicker{background:linear-gradient(135deg,#ff6a1a,#c2410c);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}}
 #erfahrung .tile::before{display:none}
 #erfahrung .tile{background:#fff;border-color:#ead6c5;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -10px 22px rgba(255,185,120,.08),0 10px 28px rgba(61,40,24,.08)}
 #erfahrung .tile:hover{background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,238,222,.78)),radial-gradient(circle at 100% 0,rgba(255,106,26,.16),transparent 42%);border-color:#ff6a1a;transform:translateY(-5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -10px 22px rgba(255,185,120,.1),0 18px 40px rgba(255,106,26,.18)}

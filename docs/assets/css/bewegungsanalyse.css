@@ -70,7 +70,7 @@
 .analysis-page .calendly-placeholder strong{font:800 1.2rem Archivo,sans-serif}
 .analysis-page .calendly-placeholder span{font-size:.9rem}
 @media(max-width:1050px){.analysis-page .benefit-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:900px){.analysis-page .hero .wrap{grid-template-columns:1fr}.analysis-page .analysis-hero-copy,.analysis-page .analysis-hero-placeholder,.analysis-page .hero-card{grid-column:1;grid-row:auto}.analysis-page .hero-card{grid-template-columns:1fr;gap:0}.analysis-page .hero-card .btn{width:100%;margin-top:12px}}
+@media(max-width:900px){.analysis-page .hero .wrap{grid-template-columns:1fr}.analysis-page .analysis-hero-copy,.analysis-page .analysis-hero-placeholder,.analysis-page .hero-card{grid-column:1;grid-row:auto}.analysis-page .hero-card{grid-template-columns:1fr;gap:0}.analysis-page .hero-card .btn{width:100%;margin-top:12px;text-align:center}}
 @media(max-width:860px){.analysis-page .analysis-intro{grid-template-columns:1fr;gap:0}.analysis-page .fit-grid{grid-template-columns:1fr 1fr}.analysis-page .process .steps{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:860px){.analysis-page .price-layout{grid-template-columns:1fr;gap:32px}}
 @media(max-width:600px){.analysis-page .benefit-grid,.analysis-page .fit-grid,.analysis-page .process .steps{grid-template-columns:1fr}.analysis-page .analysis-hero-placeholder{min-height:260px}.analysis-page .about-analysis .portrait-frame{order:-1}.analysis-page .hero-card{padding:24px 26px}.analysis-page .analysis-price{padding:26px}}
