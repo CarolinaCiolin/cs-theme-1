@@ -350,3 +350,11 @@ details{border-bottom-color:#eadfd5}summary{color:var(--txt)}details p{color:#5b
 .hero .calendly-inline-widget,.cta .calendly-inline-widget{display:block}
 .site-footer-legal{display:grid;gap:8px;margin-top:18px;padding-top:16px}
 .site-footer-social + .site-footer-legal{border-top:1px solid #242424}
+
+#praxis .head h2,#praxis .card{color:var(--coal)}
+#praxis .praxis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:20px}
+#praxis .card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:16px;padding:clamp(20px,2vw,28px);min-width:0;overflow-wrap:anywhere}
+#praxis h3,#praxis p{margin:0}
+#praxis h3{line-height:1.15;text-wrap:balance}
+#praxis iframe{place-self:start center;width:100%;height:auto;aspect-ratio:16 / 9;border:0;border-radius:var(--r)}
+#praxis iframe.portrait{aspect-ratio:9 / 16;max-width:200px}
