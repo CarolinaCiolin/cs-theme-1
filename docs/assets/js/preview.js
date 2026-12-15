@@ -38,18 +38,29 @@ $('#praxis').forEach(function(root){
   const [prev, next] = $('.ar', root);
   const players = slides.map(slide => slide.querySelector('iframe'));
   const urls = players.map(player => player.dataset.src || player.src);
+  const desktop = matchMedia('(min-width: 900px)');
   let current = 0;
+
+  function render(){
+    const preview = desktop.matches ? (current + 1) % slides.length : -1;
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== current && i !== preview;
+      slide.inert = i !== current;
+      if(slide.hidden) players[i].removeAttribute('src');
+      else if(!players[i].hasAttribute('src')) players[i].src = urls[i];
+    });
+  }
+  desktop.addEventListener('change', render);
+  render();
 
   function show(index){
     const target = (index + slides.length) % slides.length;
     if(target === current) return;
     // Unload the previous YouTube document so even a playing video stops.
     players[current].removeAttribute('src');
-    slides[current].hidden = true;
     dots[current].removeAttribute('aria-current');
     current = target;
-    players[current].src = urls[current];
-    slides[current].hidden = false;
+    render();
     dots[current].setAttribute('aria-current', 'true');
   }
 
@@ -62,12 +73,12 @@ $('#praxis').forEach(function(root){
     show(current + (event.key === 'ArrowRight' ? 1 : -1));
   });
 
-  const card = root.querySelector('.card');
+  const track = root.querySelector('.praxis-track');
   let start;
-  card.addEventListener('touchstart', event => {
+  track.addEventListener('touchstart', event => {
     start = event.touches.length === 1 ? event.touches[0] : null;
   }, {passive:true});
-  card.addEventListener('touchend', event => {
+  track.addEventListener('touchend', event => {
     if(!start) return;
     const dx = event.changedTouches[0].clientX - start.clientX;
     const dy = event.changedTouches[0].clientY - start.clientY;
