@@ -336,14 +336,12 @@ details{border-bottom-color:#eadfd5}summary{color:var(--txt)}details p{color:#5b
   .stats span{display:flex;flex-direction:column;align-items:center;gap:2px}
   .stats b{margin-right:0}
   #ueber-mich .portrait-frame{order:-1}
-  #biomechanik .two>svg{order:-1}
 }
 @media(max-width:560px){.ct a .email-text{display:grid;grid-template-columns:1fr;line-height:1.35}.ct a .email-text span{display:block}}
 @media(max-width:900px){.faq-wrap{grid-template-columns:1fr;gap:0}.faq-wrap>.head,.faq-wrap>.faq-list{grid-column:1}.faq-wrap>.head{margin-bottom:28px;position:static}}
 @media(prefers-reduced-motion:reduce){.menu-toggle span{transition:none}}
 
 .calendly-inline-widget{width:100%;min-width:0!important;max-width:100%;border:0}
-.calendly-alt{margin:10px 0 0;text-align:center;font-size:.82rem}.calendly-alt a{color:inherit;text-decoration:underline;text-underline-offset:3px}.calendly-alt a:hover{color:var(--rust)}
 .booking-calendar-wrap{width:100%;min-width:0}.booking-calendar{display:block;width:100%;height:600px;border:0;background:#fffaf5;color:#17181a}
 .hero .calendly-inline-widget,.cta .calendly-inline-widget{display:block}
 .site-footer-legal{display:grid;gap:8px;margin-top:18px;padding-top:16px}
@@ -386,3 +384,13 @@ details{border-bottom-color:#eadfd5}summary{color:var(--txt)}details p{color:#5b
   .home-preview > #ueber-mich.about-section{--glow:75% 9%}
   .home-preview > .steps-section{--glow:100% 92%}
 }
+
+.home-preview #biomechanik .coaching-photo{display:block;width:min(100%,410px);height:auto;justify-self:center;border-radius:22px}
+@media(max-width:860px){.home-preview #biomechanik .coaching-photo{max-width:310px}}
+
+/* Keep the card edges distinct without clipping shadows against the slider tracks. */
+.home-preview #erfahrungen blockquote,.home-preview #praxis .card{border-color:rgba(23,24,26,.08);box-shadow:none}
+
+.home-preview #vor-ort .ct a:is(:hover,:focus-visible){background-color:rgba(255,232,212,.55);transform:none}
+.home-preview #vor-ort .ct a:hover:not(:focus-visible){outline:none}
+.home-preview #vor-ort .ct a:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
