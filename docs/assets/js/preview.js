@@ -17,7 +17,21 @@ var menuToggle=document.querySelector('.menu-toggle'),mobileMenu=document.getEle
 function replaceContactIcons(){/* Contact icons use the exact published SVG assets via CSS masks. */}
 replaceContactIcons();
 function closeMobileMenu(){if(!menuToggle||!mobileMenu)return;mobileMenu.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Menü öffnen')}
-if(menuToggle&&mobileMenu){menuToggle.addEventListener('click',function(){var open=mobileMenu.classList.toggle('is-open');menuToggle.setAttribute('aria-expanded',open?'true':'false');menuToggle.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen')});mobileMenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMobileMenu)});addEventListener('keydown',function(e){if(e.key==='Escape')closeMobileMenu()})}
+if(menuToggle&&mobileMenu){
+  menuToggle.addEventListener('click',function(){
+    var open=mobileMenu.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded',open?'true':'false');
+    menuToggle.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');
+  });
+  matchMedia('(max-width:1249px)').addEventListener('change',closeMobileMenu);
+  mobileMenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMobileMenu)});
+  addEventListener('keydown',function(e){
+    if(e.key==='Escape' && mobileMenu.classList.contains('is-open')){
+      closeMobileMenu();
+      menuToggle.focus();
+    }
+  });
+}
 
 (function(){
   var root=document.querySelector('.logo'),blogHref=root&&root.getAttribute('href').indexOf('../')===0?'../blog/':'blog/';
