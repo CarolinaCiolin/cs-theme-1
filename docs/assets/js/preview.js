@@ -38,19 +38,26 @@ $('#praxis').forEach(function(root){
   const [prev, next] = $('.ar', root);
   const players = slides.map(slide => slide.querySelector('iframe'));
   const urls = players.map(player => player.dataset.src || player.src);
-  const desktop = matchMedia('(min-width: 900px)');
+  const track = root.querySelector('.praxis-track');
   let current = 0;
 
   function render(){
-    const preview = desktop.matches ? (current + 1) % slides.length : -1;
+    const width = track.clientWidth;
+    const cardWidth = track.querySelector('article:not([hidden])').getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(track).columnGap);
     slides.forEach((slide, i) => {
-      slide.hidden = i !== current && i !== preview;
-      slide.inert = i !== current;
-      if(slide.hidden) players[i].removeAttribute('src');
-      else if(!players[i].hasAttribute('src')) players[i].src = urls[i];
+      const order = (i - current + slides.length) % slides.length;
+      const left = order * (cardWidth + gap);
+      const partial = left + cardWidth > width + 0.5;
+      slide.style.order = order;
+      slide.hidden = left >= width;
+      // Stop playback when a fully visible card becomes a clipped preview.
+      if(slide.hidden || (partial && !slide.inert)) players[i].removeAttribute('src');
+      slide.inert = partial;
+      if(!slide.hidden && !players[i].hasAttribute('src')) players[i].src = urls[i];
     });
   }
-  desktop.addEventListener('change', render);
+  new ResizeObserver(render).observe(track);
   render();
 
   function show(index){
@@ -73,7 +80,6 @@ $('#praxis').forEach(function(root){
     show(current + (event.key === 'ArrowRight' ? 1 : -1));
   });
 
-  const track = root.querySelector('.praxis-track');
   let start;
   track.addEventListener('touchstart', event => {
     start = event.touches.length === 1 ? event.touches[0] : null;
