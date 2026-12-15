@@ -37,7 +37,7 @@ input,textarea{font:inherit;color:var(--txt);background:#fff;border:1.5px solid 
 .slider{position:relative}.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px}.track::-webkit-scrollbar{display:none}
 blockquote{margin:0;flex:0 0 min(520px,86%);scroll-snap-align:start;background:var(--coal);border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
 blockquote p{margin:0;font-size:1.06rem;line-height:1.55}blockquote footer{font:800 1rem Archivo;color:var(--amber)}
-.ctl{display:flex;align-items:center;gap:12px;margin-top:22px}.ar{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:none;color:#fff;font-size:1.3rem;cursor:pointer;transition:.2s}.ar:hover{background:var(--ember);border-color:var(--ember);color:#150a02}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:22px}.ar{-webkit-text-stroke:1px currentColor;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:none;color:#fff;font-size:1.3rem;cursor:pointer;transition:.2s}.ar:hover{background:var(--ember);border-color:var(--ember);color:#150a02}
 .dots{display:flex;gap:8px;margin-left:8px}.dots i{width:9px;height:9px;border-radius:9px;background:var(--line);transition:.25s}.dots i.on{width:28px;background:var(--ember)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.st{background:#fff;border:1px solid #f0d9c4;border-radius:var(--r);padding:26px;position:relative}.st b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ember);color:#150a02;font:800 1.05rem Archivo;margin-bottom:16px}.st p{font-size:.94rem;color:#4a4a4f;margin:0}
 @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:540px){.steps{grid-template-columns:1fr}}
@@ -63,7 +63,6 @@ details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:point
 .site-footer .contact-icon,.site-footer .footer-icon{color:#ff6a1a}
 .site-footer-detail{margin:0}
 .site-footer-contact .email-text{overflow-wrap:anywhere;word-break:break-word}
-.site-footer-social{align-items:center!important}
 .site-footer-social span:last-child{overflow-wrap:anywhere}
 .site-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid #242424;color:#a9a9a9;font-size:.9rem}
 .site-footer-legal{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid #242424}.footer-pending{color:#888}.footer-pending small{font-size:.75em;color:#666}
@@ -89,6 +88,10 @@ header{background:rgba(255,250,245,.94);border-bottom-color:#eadfd5}
 nav a{color:#6c6864}nav a:hover{color:var(--txt)}
 .hero{background:var(--paper);padding-bottom:clamp(64px,9vw,118px)}
 .hero::before{background:radial-gradient(circle,rgba(255,106,26,.13),transparent 62%)}
+.home-preview .hero::before,.home-preview .hero::after{background:radial-gradient(circle,rgba(255,106,26,.156),transparent 62%);pointer-events:none}
+.home-preview .hero::before{top:max(-25%,-17.5vw)}
+.home-preview .hero::after{content:"";position:absolute;left:-12%;bottom:max(-25%,-17.5vw);width:min(70vw,880px);height:min(70vw,880px)}
+.home-preview .hero .wrap{z-index:1}
 h1{font-size:clamp(2.05rem,4.6vw,3.55rem);color:var(--txt)}
 h1 .hero-kicker{display:block;width:fit-content;max-width:100%;color:#ff6a1a;font-size:.42em;line-height:1.1;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.35rem;font-weight:800}
 h1 strong{display:block;font:inherit;color:inherit}
@@ -389,8 +392,7 @@ details{border-bottom-color:#eadfd5}summary{color:var(--txt)}details p{color:#5b
 .home-preview #biomechanik .coaching-photo{display:block;width:min(100%,410px);height:auto;justify-self:center;border-radius:22px}
 @media(max-width:860px){.home-preview #biomechanik .coaching-photo{max-width:310px}}
 
-.home-preview #kontakt .cta{background-image:linear-gradient(135deg,#ce4a0a,#c2410c)}
-.home-preview #kontakt .cta h2,.home-preview #kontakt .cta p{color:#fff}
+.home-preview #kontakt .cta h2,.home-preview #kontakt .cta p{color:var(--coal)}
 
 /* Keep the card edges distinct without clipping shadows against the slider tracks. */
 .home-preview #erfahrungen blockquote,.home-preview #praxis .card{border-color:rgba(23,24,26,.08);box-shadow:none}
