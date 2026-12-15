@@ -348,3 +348,18 @@ details{border-bottom-color:#eadfd5}summary{color:var(--txt)}details p{color:#5b
 .hero .calendly-inline-widget,.cta .calendly-inline-widget{display:block}
 .site-footer-legal{display:grid;gap:8px;margin-top:18px;padding-top:16px}
 .site-footer-social + .site-footer-legal{border-top:1px solid #242424}
+
+#praxis .wrap{max-width:780px}
+#praxis .head h2,#praxis .card{color:var(--coal)}
+#praxis .card{padding:clamp(16px,3vw,28px);overflow-wrap:anywhere;touch-action:pan-y pinch-zoom}
+#praxis iframe{display:block;width:100%;height:auto;aspect-ratio:16 / 9;border:0;border-radius:var(--r);background:#000}
+#praxis h3{margin:24px 0 12px;line-height:1.15;text-wrap:balance}
+#praxis p{margin:0;max-width:none}
+#praxis .dots{gap:0}
+#praxis .dots button{display:grid;place-items:center;width:40px;height:44px;padding:0 6px;border:0;border-radius:12px;background:none;cursor:pointer}
+#praxis .dots [aria-current] i{width:28px;background:var(--ember)}
+@media(prefers-reduced-motion:no-preference){
+  #praxis article{animation:praxis-fade .25s ease-out}
+  @keyframes praxis-fade{from{opacity:.5}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){#praxis .dots i{transition:none}}

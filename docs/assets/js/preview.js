@@ -31,3 +31,47 @@ if(menuToggle&&mobileMenu){menuToggle.addEventListener('click',function(){var op
     footer.querySelectorAll('.site-footer-contact a[href^="https://wa.me/"] span:last-child').forEach(function(span){span.textContent=span.textContent.replace(/^WhatsApp:\s*/,'').replace(/^0043\s/,'+43 ')})
   }
 })();
+
+$('#praxis').forEach(function(root){
+  const slides = $('article', root);
+  const dots = $('.dots button', root);
+  const [prev, next] = $('.ar', root);
+  const players = slides.map(slide => slide.querySelector('iframe'));
+  const urls = players.map(player => player.dataset.src || player.src);
+  let current = 0;
+
+  function show(index){
+    const target = (index + slides.length) % slides.length;
+    if(target === current) return;
+    // Unload the previous YouTube document so even a playing video stops.
+    players[current].removeAttribute('src');
+    slides[current].hidden = true;
+    dots[current].removeAttribute('aria-current');
+    current = target;
+    players[current].src = urls[current];
+    slides[current].hidden = false;
+    dots[current].setAttribute('aria-current', 'true');
+  }
+
+  prev.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+  root.addEventListener('keydown', event => {
+    if(event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+
+  const card = root.querySelector('.card');
+  let start;
+  card.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  card.addEventListener('touchend', event => {
+    if(!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+});
