@@ -193,7 +193,9 @@ function cs_theme_1_christoph_static_main( $document ) {
  */
 function cs_theme_1_christoph_static_shell( $element ) {
 	$markup = cs_theme_1_christoph_static_document( 'homepage' );
-	$pattern = sprintf( '~<%1$s\b[^>]*>.*?</%1$s>~is', preg_quote( $element, '~' ) );
+	$pattern = 'footer' === $element
+		? '~<footer\b[^>]*\bclass=["\']site-footer["\'][^>]*>.*?</footer>~is'
+		: sprintf( '~<%1$s\b[^>]*>.*?</%1$s>~is', preg_quote( $element, '~' ) );
 	if ( preg_match( $pattern, $markup, $matches ) ) {
 		return cs_theme_1_christoph_rewrite_preview_markup( $matches[0] );
 	}
@@ -264,6 +266,7 @@ function cs_theme_1_christoph_static_assets() {
 	}
 
 	wp_enqueue_script( 'cs-approved-preview', $base . 'js/preview.js', array(), cs_theme_1_christoph_asset_version( 'assets/static/js/preview.js' ), true );
+	wp_enqueue_script( 'cs-approved-calendly', 'https://assets.calendly.com/assets/external/widget.js', array(), null, true );
 }
 add_action( 'wp_enqueue_scripts', 'cs_theme_1_christoph_static_assets', 30 );
 
