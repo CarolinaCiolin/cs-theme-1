@@ -36,9 +36,18 @@ input,textarea{font:inherit;color:var(--txt);background:#fff;border:1.5px solid 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr;gap:30px}}
 .fig{width:100%;max-width:340px;display:block;margin:0 auto}.fig .b{fill:none;stroke:#e2c4a8;stroke-width:3;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;transition:stroke-dashoffset 2s}.fig.go .b{stroke-dashoffset:0}
 .fig .j{fill:var(--ember);cursor:pointer;transition:r .2s}.fig .j:hover{r:11}.fig text{font:500 13px "DM Sans";fill:#5b5b60}
-.slider{position:relative;display:flow-root}
-/* Fade only the card shadows inside the scrollport padding. Offset the extra space to keep controls in place. */
-.track{--shadow-space:14px;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:var(--shadow-space) 4px;margin-block:calc(4px - var(--shadow-space));mask-image:linear-gradient(transparent,#000 var(--shadow-space),#000 calc(100% - var(--shadow-space)),transparent)}.track::-webkit-scrollbar{display:none}
+.slider{position:relative}.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px}.track::-webkit-scrollbar{display:none}
+/* Keep each shadow inside its own 4px of clearance, including at rounded corners. */
+.track blockquote{
+  clip-path:inset(-4px round 26px);
+  mask-image:linear-gradient(to right,transparent,#000 4px,#000 calc(100% - 4px),transparent),
+             linear-gradient(transparent,#000 4px,#000 calc(100% - 4px),transparent);
+  mask-size:calc(100% + 8px) calc(100% + 8px);
+  mask-position:center;
+  mask-clip:no-clip;
+  mask-repeat:no-repeat;
+  mask-composite:intersect;
+}
 blockquote{margin:0;flex:0 0 min(520px,86%);scroll-snap-align:start;background:var(--coal);border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
 blockquote p{margin:0;font-size:1.06rem;line-height:1.55}blockquote footer{font:800 1rem Archivo;color:var(--amber)}
 .ctl{display:flex;align-items:center;gap:12px;margin-top:22px}.ar{-webkit-text-stroke:1px currentColor;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:none;color:#fff;font-size:1.3rem;cursor:pointer;transition:.2s}.ar:hover{background:var(--ember);border-color:var(--ember);color:#150a02}
