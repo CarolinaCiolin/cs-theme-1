@@ -35,6 +35,43 @@ function cs_theme_1_christoph_editor_styles() {
 add_action( 'after_setup_theme', 'cs_theme_1_christoph_editor_styles', 20 );
 
 /**
+ * Adds the semantic body classes used by the approved static CSS.
+ *
+ * @param string[] $classes Existing WordPress body classes.
+ * @return string[]
+ */
+function cs_theme_1_christoph_body_classes( $classes ) {
+	$document = cs_theme_1_christoph_current_document();
+
+	$classes[] = 'cs-theme-1-christoph';
+
+	if ( 'bewegungsanalyse' === $document ) {
+		$classes[] = 'analysis-page';
+	}
+	if ( 'biomechanisches-training' === $document ) {
+		$classes[] = 'analysis-page';
+		$classes[] = 'training-page';
+	}
+	if ( 'schmerzcoaching' === $document ) {
+		$classes[] = 'analysis-page';
+		$classes[] = 'pain-page';
+	}
+	if ( 'haltungscoaching' === $document ) {
+		$classes[] = 'analysis-page';
+		$classes[] = 'posture-page';
+	}
+	if ( 'ueber-mich' === $document ) {
+		$classes[] = 'ueber-page';
+	}
+	if ( 'blog' === $document || is_singular( 'post' ) ) {
+		$classes[] = 'blog-page';
+	}
+
+	return array_values( array_unique( $classes ) );
+}
+add_filter( 'body_class', 'cs_theme_1_christoph_body_classes' );
+
+/**
  * Returns whether the current request uses the approved static preview.
  *
  * The preview is kept as local, installable theme content so that the child
@@ -181,17 +218,19 @@ function cs_theme_1_christoph_static_assets() {
 	wp_enqueue_style( 'cs-approved-fonts', $base . 'css/fonts.css', array(), '1.0.0' );
 	wp_enqueue_style( 'cs-approved-preview', $base . 'css/preview.css', array( 'cs-approved-fonts' ), '1.0.0' );
 
-	if ( is_home() || is_singular( 'post' ) ) {
+	$document = cs_theme_1_christoph_current_document();
+
+	if ( 'blog' === $document || is_singular( 'post' ) ) {
 		wp_enqueue_style( 'cs-approved-blog', $base . 'css/blog.css', array( 'cs-approved-preview' ), '1.0.0' );
 	}
 
-	if ( is_page( 'ueber-mich' ) ) {
+	if ( 'ueber-mich' === $document ) {
 		wp_enqueue_style( 'cs-approved-about', $base . 'css/ueber-mich.css', array( 'cs-approved-preview' ), '1.0.0' );
 	}
 
 	$page_styles = array( 'bewegungsanalyse', 'biomechanisches-training', 'haltungscoaching', 'schmerzcoaching' );
 	foreach ( $page_styles as $page_style ) {
-		if ( is_page( $page_style ) ) {
+		if ( $page_style === $document ) {
 			wp_enqueue_style( 'cs-approved-' . $page_style, $base . 'css/' . $page_style . '.css', array( 'cs-approved-preview' ), '1.0.0' );
 		}
 	}
