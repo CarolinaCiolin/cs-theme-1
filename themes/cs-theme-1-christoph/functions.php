@@ -202,6 +202,19 @@ function cs_theme_1_christoph_static_shell( $element ) {
 }
 
 /**
+ * Returns a cache-busting version for a bundled preview asset.
+ *
+ * @param string $relative_path Path relative to the child theme directory.
+ * @return string
+ */
+function cs_theme_1_christoph_asset_version( $relative_path ) {
+	$file = trailingslashit( get_stylesheet_directory() ) . ltrim( $relative_path, '/' );
+	$mtime = file_exists( $file ) ? filemtime( $file ) : false;
+
+	return false === $mtime ? wp_get_theme()->get( 'Version' ) : (string) $mtime;
+}
+
+/**
  * Enqueues the exact CSS and JavaScript used by the approved preview.
  */
 function cs_theme_1_christoph_static_assets() {
@@ -209,33 +222,48 @@ function cs_theme_1_christoph_static_assets() {
 		return;
 	}
 
-	foreach ( array( 'cs-theme-1', 'cs-theme-1-fonts', 'cs-theme-1-base', 'cs-theme-1-content', 'cs-theme-1-site', 'cs-theme-1-christoph', 'cs-theme-1-christoph-homepage', 'cs-theme-1-navigation' ) as $handle ) {
+	foreach ( array( 'cs-theme-1', 'cs-theme-1-fonts', 'cs-theme-1-base', 'cs-theme-1-content', 'cs-theme-1-site', 'cs-theme-1-christoph', 'cs-theme-1-christoph-homepage', 'cs-theme-1-navigation', 'global-styles' ) as $handle ) {
 		wp_dequeue_style( $handle );
 		wp_dequeue_script( $handle );
 	}
 
 	$base = trailingslashit( get_stylesheet_directory_uri() ) . 'assets/static/';
-	wp_enqueue_style( 'cs-approved-fonts', $base . 'css/fonts.css', array(), '1.0.0' );
-	wp_enqueue_style( 'cs-approved-preview', $base . 'css/preview.css', array( 'cs-approved-fonts' ), '1.0.0' );
+	$fonts_relative  = 'assets/static/css/fonts.css';
+	$preview_relative = 'assets/static/css/preview.css';
+	wp_enqueue_style( 'cs-approved-fonts', $base . 'css/fonts.css', array(), cs_theme_1_christoph_asset_version( $fonts_relative ) );
+	wp_enqueue_style( 'cs-approved-preview', $base . 'css/preview.css', array( 'cs-approved-fonts' ), cs_theme_1_christoph_asset_version( $preview_relative ) );
 
 	$document = cs_theme_1_christoph_current_document();
 
 	if ( 'blog' === $document || is_singular( 'post' ) ) {
-		wp_enqueue_style( 'cs-approved-blog', $base . 'css/blog.css', array( 'cs-approved-preview' ), '1.0.0' );
+		wp_enqueue_style( 'cs-approved-blog', $base . 'css/blog.css', array( 'cs-approved-preview' ), cs_theme_1_christoph_asset_version( 'assets/static/css/blog.css' ) );
 	}
 
 	if ( 'ueber-mich' === $document ) {
-		wp_enqueue_style( 'cs-approved-about', $base . 'css/ueber-mich.css', array( 'cs-approved-preview' ), '1.0.0' );
+		wp_enqueue_style( 'cs-approved-about', $base . 'css/ueber-mich.css', array( 'cs-approved-preview' ), cs_theme_1_christoph_asset_version( 'assets/static/css/ueber-mich.css' ) );
 	}
 
-	$page_styles = array( 'bewegungsanalyse', 'biomechanisches-training', 'haltungscoaching', 'schmerzcoaching' );
-	foreach ( $page_styles as $page_style ) {
-		if ( $page_style === $document ) {
-			wp_enqueue_style( 'cs-approved-' . $page_style, $base . 'css/' . $page_style . '.css', array( 'cs-approved-preview' ), '1.0.0' );
+	$shared_service_handle = 'cs-approved-bewegungsanalyse';
+	$service_css = array(
+		'bewegungsanalyse'         => array( 'assets/static/css/bewegungsanalyse.css', array( 'cs-approved-preview' ) ),
+		'biomechanisches-training' => array( 'assets/static/css/biomechanisches-training.css', array( $shared_service_handle ) ),
+		'schmerzcoaching'          => array( 'assets/static/css/schmerzcoaching.css', array( 'cs-approved-biomechanisches-training' ) ),
+		'haltungscoaching'         => array( 'assets/static/css/haltungscoaching.css', array( 'cs-approved-biomechanisches-training' ) ),
+	);
+
+	if ( isset( $service_css[ $document ] ) ) {
+		if ( 'bewegungsanalyse' !== $document ) {
+			wp_enqueue_style( $shared_service_handle, $base . 'css/bewegungsanalyse.css', array( 'cs-approved-preview' ), cs_theme_1_christoph_asset_version( 'assets/static/css/bewegungsanalyse.css' ) );
 		}
+		if ( in_array( $document, array( 'schmerzcoaching', 'haltungscoaching' ), true ) ) {
+			wp_enqueue_style( 'cs-approved-biomechanisches-training', $base . 'css/biomechanisches-training.css', array( $shared_service_handle ), cs_theme_1_christoph_asset_version( 'assets/static/css/biomechanisches-training.css' ) );
+		}
+
+		$asset = $service_css[ $document ];
+		wp_enqueue_style( 'cs-approved-' . $document, $base . 'css/' . basename( $asset[0] ), $asset[1], cs_theme_1_christoph_asset_version( $asset[0] ) );
 	}
 
-	wp_enqueue_script( 'cs-approved-preview', $base . 'js/preview.js', array(), '1.0.0', true );
+	wp_enqueue_script( 'cs-approved-preview', $base . 'js/preview.js', array(), cs_theme_1_christoph_asset_version( 'assets/static/js/preview.js' ), true );
 }
 add_action( 'wp_enqueue_scripts', 'cs_theme_1_christoph_static_assets', 30 );
 
