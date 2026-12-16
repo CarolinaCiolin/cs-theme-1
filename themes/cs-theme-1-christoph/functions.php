@@ -33,3 +33,264 @@ function cs_theme_1_christoph_editor_styles() {
 	add_editor_style( 'assets/css/homepage.css' );
 }
 add_action( 'after_setup_theme', 'cs_theme_1_christoph_editor_styles', 20 );
+
+/**
+ * Returns whether the current request uses the approved static preview.
+ *
+ * The preview is kept as local, installable theme content so that the child
+ * theme can reproduce the approved layout without depending on docs/.
+ *
+ * @return bool
+ */
+function cs_theme_1_christoph_is_static_preview() {
+	return is_front_page() || is_home() || is_page() || is_singular( 'post' );
+}
+
+/**
+ * Maps WordPress routes to the bundled approved HTML documents.
+ *
+ * @return array<string, string>
+ */
+function cs_theme_1_christoph_static_documents() {
+	return array(
+		'homepage'                         => 'homepage.html',
+		'bewegungsanalyse'                 => 'bewegungsanalyse.html',
+		'biomechanisches-training'         => 'biomechanisches-training.html',
+		'schmerzcoaching'                  => 'schmerzcoaching.html',
+		'haltungscoaching'                 => 'haltungscoaching.html',
+		'ueber-mich'                       => 'ueber-mich.html',
+		'blog'                             => 'blog.html',
+		'biomechanik-uebungen'             => 'biomechanik-uebungen.html',
+		'ganzheitliche-bewegungsanalyse-sinnvoll' => 'ganzheitliche-bewegungsanalyse-sinnvoll.html',
+	);
+}
+
+/**
+ * Loads one bundled HTML document.
+ *
+ * @param string $document Document key.
+ * @return string
+ */
+function cs_theme_1_christoph_static_document( $document ) {
+	$documents = cs_theme_1_christoph_static_documents();
+	if ( ! isset( $documents[ $document ] ) ) {
+		return '';
+	}
+
+	$file = trailingslashit( get_stylesheet_directory() ) . 'static/' . $documents[ $document ];
+	if ( ! is_readable( $file ) ) {
+		return '';
+	}
+
+	$contents = file_get_contents( $file );
+	return false === $contents ? '' : $contents;
+}
+
+/**
+ * Converts preview-relative URLs into WordPress URLs and local theme assets.
+ *
+ * @param string $markup Approved HTML fragment.
+ * @return string
+ */
+function cs_theme_1_christoph_rewrite_preview_markup( $markup ) {
+	$asset_url = trailingslashit( get_stylesheet_directory_uri() ) . 'assets/static/';
+	$markup    = preg_replace( '~(["\'])(?:\.\./)*assets/~', '$1' . $asset_url, $markup );
+
+	$routes = array(
+		'#top'                       => home_url( '/#top' ),
+		'#kontakt'                   => home_url( '/#kontakt' ),
+		'bewegungsanalyse/'          => home_url( '/bewegungsanalyse/' ),
+		'biomechanisches-training/'  => home_url( '/biomechanisches-training/' ),
+		'schmerzcoaching/'           => home_url( '/schmerzcoaching/' ),
+		'haltungscoaching/'          => home_url( '/haltungscoaching/' ),
+		'ueber-mich/'                => home_url( '/ueber-mich/' ),
+		'blog/'                      => home_url( '/blog/' ),
+		'../../index.html#top'       => home_url( '/#top' ),
+		'../index.html#top'          => home_url( '/#top' ),
+		'index.html#top'             => home_url( '/#top' ),
+		'../../index.html#ueber-mich' => home_url( '/ueber-mich/' ),
+		'../index.html#ueber-mich'   => home_url( '/ueber-mich/' ),
+		'index.html#ueber-mich'      => home_url( '/ueber-mich/' ),
+		'../../index.html#kontakt'   => home_url( '/#kontakt' ),
+		'../index.html#kontakt'      => home_url( '/#kontakt' ),
+		'index.html#kontakt'         => home_url( '/#kontakt' ),
+		'../../bewegungsanalyse/'    => home_url( '/bewegungsanalyse/' ),
+		'../bewegungsanalyse/'       => home_url( '/bewegungsanalyse/' ),
+		'../../biomechanisches-training/' => home_url( '/biomechanisches-training/' ),
+		'../biomechanisches-training/'    => home_url( '/biomechanisches-training/' ),
+		'../../schmerzcoaching/'     => home_url( '/schmerzcoaching/' ),
+		'../schmerzcoaching/'        => home_url( '/schmerzcoaching/' ),
+		'../../haltungscoaching/'    => home_url( '/haltungscoaching/' ),
+		'../haltungscoaching/'       => home_url( '/haltungscoaching/' ),
+		'../../ueber-mich/'          => home_url( '/ueber-mich/' ),
+		'../ueber-mich/'             => home_url( '/ueber-mich/' ),
+		'../../blog/'                => home_url( '/blog/' ),
+		'../blog/'                   => home_url( '/blog/' ),
+		'../'                        => home_url( '/blog/' ),
+		'../../'                     => home_url( '/' ),
+	);
+
+	return strtr( $markup, $routes );
+}
+
+/**
+ * Extracts the main element from an approved document.
+ *
+ * @param string $document Document key.
+ * @return string
+ */
+function cs_theme_1_christoph_static_main( $document ) {
+	$markup = cs_theme_1_christoph_static_document( $document );
+	if ( preg_match( '~<main\b[^>]*>.*?</main>~is', $markup, $matches ) ) {
+		return cs_theme_1_christoph_rewrite_preview_markup( $matches[0] );
+	}
+
+	return '';
+}
+
+/**
+ * Extracts a shared header or footer from the homepage document.
+ *
+ * @param string $element Element name.
+ * @return string
+ */
+function cs_theme_1_christoph_static_shell( $element ) {
+	$markup = cs_theme_1_christoph_static_document( 'homepage' );
+	$pattern = sprintf( '~<%1$s\b[^>]*>.*?</%1$s>~is', preg_quote( $element, '~' ) );
+	if ( preg_match( $pattern, $markup, $matches ) ) {
+		return cs_theme_1_christoph_rewrite_preview_markup( $matches[0] );
+	}
+
+	return '';
+}
+
+/**
+ * Enqueues the exact CSS and JavaScript used by the approved preview.
+ */
+function cs_theme_1_christoph_static_assets() {
+	if ( ! cs_theme_1_christoph_is_static_preview() ) {
+		return;
+	}
+
+	foreach ( array( 'cs-theme-1', 'cs-theme-1-fonts', 'cs-theme-1-base', 'cs-theme-1-content', 'cs-theme-1-site', 'cs-theme-1-christoph', 'cs-theme-1-christoph-homepage', 'cs-theme-1-navigation' ) as $handle ) {
+		wp_dequeue_style( $handle );
+		wp_dequeue_script( $handle );
+	}
+
+	$base = trailingslashit( get_stylesheet_directory_uri() ) . 'assets/static/';
+	wp_enqueue_style( 'cs-approved-fonts', $base . 'css/fonts.css', array(), '1.0.0' );
+	wp_enqueue_style( 'cs-approved-preview', $base . 'css/preview.css', array( 'cs-approved-fonts' ), '1.0.0' );
+
+	if ( is_home() || is_singular( 'post' ) ) {
+		wp_enqueue_style( 'cs-approved-blog', $base . 'css/blog.css', array( 'cs-approved-preview' ), '1.0.0' );
+	}
+
+	if ( is_page( 'ueber-mich' ) ) {
+		wp_enqueue_style( 'cs-approved-about', $base . 'css/ueber-mich.css', array( 'cs-approved-preview' ), '1.0.0' );
+	}
+
+	$page_styles = array( 'bewegungsanalyse', 'biomechanisches-training', 'haltungscoaching', 'schmerzcoaching' );
+	foreach ( $page_styles as $page_style ) {
+		if ( is_page( $page_style ) ) {
+			wp_enqueue_style( 'cs-approved-' . $page_style, $base . 'css/' . $page_style . '.css', array( 'cs-approved-preview' ), '1.0.0' );
+		}
+	}
+
+	wp_enqueue_script( 'cs-approved-preview', $base . 'js/preview.js', array(), '1.0.0', true );
+}
+add_action( 'wp_enqueue_scripts', 'cs_theme_1_christoph_static_assets', 30 );
+
+/**
+ * Returns the static document for the current page or post.
+ *
+ * @return string
+ */
+function cs_theme_1_christoph_current_document() {
+	if ( is_front_page() ) {
+		return 'homepage';
+	}
+	if ( is_home() ) {
+		return 'blog';
+	}
+	if ( is_singular( 'post' ) ) {
+		return sanitize_title( get_post_field( 'post_name', get_the_ID() ) );
+	}
+
+	$slug = sanitize_title( get_post_field( 'post_name', get_the_ID() ) );
+	return isset( cs_theme_1_christoph_static_documents()[ $slug ] ) ? $slug : '';
+}
+
+/**
+ * Creates the required pages and posts once through WP-CLI.
+ *
+ * @param array $args Positional arguments supplied by WP-CLI.
+ * @param array $assoc_args Associative arguments supplied by WP-CLI.
+ */
+function cs_theme_1_christoph_import_content( $args = array(), $assoc_args = array() ) {
+	$pages = array(
+		'home'                      => 'Startseite',
+		'bewegungsanalyse'          => 'Bewegungsanalyse',
+		'biomechanisches-training'  => 'Biomechanisches Training',
+		'schmerzcoaching'           => 'Schmerzcoaching',
+		'haltungscoaching'          => 'Haltungscoaching',
+		'ueber-mich'                => 'Über mich',
+		'blog'                      => 'Blog',
+	);
+	$created_pages = array();
+
+	foreach ( $pages as $slug => $title ) {
+		$page = get_page_by_path( $slug, OBJECT, 'page' );
+		if ( ! $page ) {
+			$page_id = wp_insert_post(
+				array(
+					'post_title'  => $title,
+					'post_name'   => $slug,
+					'post_status' => 'publish',
+					'post_type'   => 'page',
+					'post_content'=> '',
+				),
+				true
+			);
+			if ( is_wp_error( $page_id ) ) {
+				WP_CLI::error( $page_id->get_error_message() );
+			}
+			$page = get_post( $page_id );
+		}
+		$created_pages[ $slug ] = (int) $page->ID;
+	}
+
+	update_option( 'show_on_front', 'page' );
+	update_option( 'page_on_front', $created_pages['home'] );
+	update_option( 'page_for_posts', $created_pages['blog'] );
+
+	$posts = array(
+		'biomechanik-uebungen' => '3 Biomechanik-Übungen für zu Hause',
+		'ganzheitliche-bewegungsanalyse-sinnvoll' => 'Wann ist eine ganzheitliche Bewegungsanalyse sinnvoll?',
+	);
+	$created_posts = array();
+	foreach ( $posts as $slug => $title ) {
+		$existing = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( ! $existing ) {
+			$post_id = wp_insert_post(
+				array(
+					'post_title'  => $title,
+					'post_name'   => $slug,
+					'post_status' => 'publish',
+					'post_type'   => 'post',
+					'post_content'=> '',
+				),
+				true
+			);
+			if ( is_wp_error( $post_id ) ) {
+				WP_CLI::error( $post_id->get_error_message() );
+			}
+			$created_posts[] = $slug;
+		}
+	}
+
+	WP_CLI::success( sprintf( 'Import concluído. Páginas novas: %d. Posts novos: %d.', count( $created_pages ), count( $created_posts ) ) );
+}
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	WP_CLI::add_command( 'cs-theme-1 import', 'cs_theme_1_christoph_import_content' );
+}
