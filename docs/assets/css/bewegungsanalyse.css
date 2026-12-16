@@ -27,7 +27,7 @@
 .analysis-page .analysis-story .head{max-width:780px;margin-bottom:0}
 .analysis-page .analysis-story .two{margin-top:38px}
 .analysis-page .analysis-intro{display:grid;grid-template-columns:1fr;gap:0;color:#4a4a4f}
-.analysis-page .analysis-story-placeholder{min-height:360px;border:1px solid #eadfd5;border-radius:28px;background:radial-gradient(circle at 30% 20%,rgba(255,106,26,.15),transparent 38%),linear-gradient(135deg,#fff,#f8eee6);box-shadow:0 18px 48px rgba(61,40,24,.1);display:grid;place-items:center;color:#a06a48}
+.analysis-page .analysis-story-photo{display:block;justify-self:center;align-self:center;width:auto;height:auto;max-width:100%;max-height:480px;border:1px solid #eadfd5;border-radius:28px;box-shadow:0 18px 48px rgba(61,40,24,.1)}
 .analysis-page .analysis-testimonials{background:var(--peach);color:var(--txt)}
 .analysis-page .analysis-testimonials .head{max-width:780px;margin-bottom:44px}
 .analysis-page .analysis-testimonials .head h2{color:var(--txt)}
