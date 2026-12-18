@@ -66,3 +66,5 @@ Die ZIP der Bridge 1.6.0 wurde mit Zustimmung privat in Google Drive hinterlegt.
 ## 18.12.2026 – Bridge 1.6.2, Designhinweis
 
 Auf Wunsch direkt neben dem Copyright „designed by christianscharbertseo.de“ ergänzt. Nur die Domain verlinkt auf https://christianscharbertseo.de/. Die frühere Bridge entfernte den Link im Child-Theme. Die neue Funktion cwbridge_design_credit in cw-theme-bridge.php ersetzt die frühere Variante oder ergänzt den fehlenden Hinweis genau einmal. assets/bridge.css erlaubt Umbruch auf schmalen Displays. Kein weiterer Footer-Block. Lokaler Test mit Startseite, Blogübersicht, beiden Artikeln und statischer Theme-Vorlage bei 320/375/768/1024/1440 px, Linkziel, doppelte Verarbeitung, PHP-Syntax und ZIP geprüft. Paket cw-theme-bridge-1.6.2.zip enthält 1.6.1, SHA-256 167b6b80cba16300ab7c4949165be7b6a3c2888cefdb19c0dbb3718d5d72dc3f. Keine Installation im Live-System vorgenommen.
+
+Die freigegebene ZIP 1.6.2 wurde privat in Google Drive gespeichert. SHA-256 stimmt mit der getesteten Datei überein. Installation in WordPress noch offen.
