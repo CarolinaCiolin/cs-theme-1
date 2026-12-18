@@ -55,3 +55,10 @@ Auch der erste Vorschau-Button funktionierte beim Nutzer nicht. Externer Abruf o
 ## 18.12.2026 – Paketübergabe
 
 Die ZIP der Bridge 1.6.0 wurde mit Zustimmung privat in Google Drive hinterlegt. Größe und SHA-256 stimmen mit dem geprüften Paket überein. Keine öffentliche Freigabe. Die Installation in WordPress bleibt offen.
+
+## 18.12.2026 – 1.6.0 live, Korrekturpaket 1.6.1
+
+- Betreiber meldet sichtbare Änderungen erst nach Hostinger-Purge. Startseite danach mit LiteSpeed HIT sowie MISS und jeweils Hostinger-CDN MISS abgerufen. Beide zeigen 1.6.0. Ursache für frühere Abweichung nicht eindeutig nachweisbar. Nach Updates erst LiteSpeed und dann Hostinger leeren, anonyme Ausgabe prüfen.
+- Live-HTML der beiden Artikel enthält die vorgesehenen vier Zoom- und zwei YouTube-Plätze. Startseite in Chromium ohne externe Anfragen beim Erstbesuch und nach Ablehnung, sechs Frames nach Zustimmung. Externe Antworten im Test abgefangen, Wiedergabe offen.
+- Reproduzierter Versatz der Ablaufkarten durch .steps.is-layout-flow > .st mit oberen Abständen 0/24/24/24 px. Korrektur in assets/bridge.css auf 0/0/0/0. Zusätzlich sticky Header für angemeldete Nutzer über 600 px um die Höhe der Adminleiste versetzt. Jeweils mit und ohne simulierte Adminleiste bei 13 Breiten von 320 bis 1440 px geprüft. Kein Admin-Login. JS, Einwilligungslogik und Blog-Ausgabe unverändert.
+- ZIP cw-theme-bridge-1.6.1.zip nach Freigabe privat in Drive abgelegt, PHP-Syntax, Archiv und SHA-256 geprüft (c209a1bf57fd9e31456c4040fc52763c3acb8dd6f23f2e45320477d390df8c4b). Noch nicht installiert. Nächster Schritt ist Ersatz der Bridge ohne Content-Import, beide Caches leeren und Live-Ausgabe prüfen.
