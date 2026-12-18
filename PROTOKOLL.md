@@ -47,3 +47,7 @@ Ziel ist ein stabiles Layout mit Complianz. Footer und Inhalte nur anhand der fr
 ## 18.12.2026 – Download der Bridge 1.6.0
 
 Der lokale Dateilink funktionierte beim Nutzer nicht. Private Downloadseite in der Cloud-Vorschau auf Port 3000 eingerichtet. Der Browser-Test am Dienst lieferte eine bytegleiche, intakte ZIP mit der obigen Prüfsumme. Kein öffentlicher Paket-Upload, keine Änderung an WordPress. Der Link ist an die Cloud-Umgebung gebunden.
+
+## 18.12.2026 – Zweiter Downloadtest
+
+Auch der erste Vorschau-Button funktionierte beim Nutzer nicht. Externer Abruf ohne Sitzung ergab HTTP 401. Die aktualisierte private Seite enthält die ZIP direkt und benötigt beim Klick keinen zweiten Serverabruf. In Chromium lokal bytegleich getestet. Authentifizierung für die Seite bleibt erforderlich. Zusätzlich Dateilink für Codex im Chat. Erfolg beim Nutzer offen. Keine Änderung am Plugin oder an WordPress.
