@@ -51,3 +51,7 @@ Der lokale Dateilink funktionierte beim Nutzer nicht. Private Downloadseite in d
 ## 18.12.2026 – Zweiter Downloadtest
 
 Auch der erste Vorschau-Button funktionierte beim Nutzer nicht. Externer Abruf ohne Sitzung ergab HTTP 401. Die aktualisierte private Seite enthält die ZIP direkt und benötigt beim Klick keinen zweiten Serverabruf. In Chromium lokal bytegleich getestet. Authentifizierung für die Seite bleibt erforderlich. Zusätzlich Dateilink für Codex im Chat. Erfolg beim Nutzer offen. Keine Änderung am Plugin oder an WordPress.
+
+## 18.12.2026 – Paketübergabe
+
+Die ZIP der Bridge 1.6.0 wurde mit Zustimmung privat in Google Drive hinterlegt. Größe und SHA-256 stimmen mit dem geprüften Paket überein. Keine öffentliche Freigabe. Die Installation in WordPress bleibt offen.
