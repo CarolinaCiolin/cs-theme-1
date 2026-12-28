@@ -126,3 +126,9 @@ Die freigegebene ZIP 1.7.0 wurde privat in Google Drive gespeichert. SHA-256 sti
 ## Neue Logoentwürfe
 
 Die verschränkten Initialen wirkten zu sehr wie Graffiti. Orange und Schwarz beibehalten. Drei Alternativen mit getrennten Initialen als SVG und PNG vorbereitet und im Header-Entwurf sowie bei 16 und 32 Pixeln verglichen. A zeigt ein geometrisches CW, B die Buchstaben übereinander mit einem Punkt, C eine Serifenschrift im Kreis. Auswahl offen. Plugin, private Vorschau und Live-Seite unverändert.
+
+## Bridge 1.9.2 – Logo A und Home
+
+1. Logo A aus dem Favicon-Entwurf im Header und als Fallback für das Website-Icon eingesetzt. Vorhandenes WordPress-Icon hat Vorrang. Von 1250 bis 1399 px nur die Bildmarke, sonst mit Namen. Home führt wie das Logo zur Startseite. Ein bereits vorhandener Startseitenlink im WordPress-Menü bleibt erhalten.
+2. Header lokal auf elf Seiten bei je 18 Breiten geprüft, Home auf Über mich bei 375, 1250 und 1440 px angeklickt. Layoutprüfung über 407 Kombinationen ohne gemessene Fehler. Test der Videostimmen einschließlich Ablehnung, Freigabe und Widerruf in der WordPress-Simulation wiederholt. Footer und Seiteninhalte unverändert. PHP, JavaScript und ZIP geprüft. Arbeitsstand in work/release192.
+3. Bestehende private Vorschau aktualisiert und ZIP privat in Drive gespeichert. SHA-256 abgeglichen (c9214ce56813be114c544dc0375f141b55f2f9aaf6ae21fe2d2c0bffeadf5295). Kein Update der Live-Website. Bridge als Ersatz installieren und anschließend LiteSpeed samt optimierten Dateien sowie Hosting-Cache leeren.
