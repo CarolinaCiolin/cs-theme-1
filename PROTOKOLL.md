@@ -140,3 +140,9 @@ Die verschränkten Initialen wirkten zu sehr wie Graffiti. Orange und Schwarz be
 ## PDF zur Bridge 1.9.3
 
 Eine zwölfseitige PDF-Vorschau mit internen Navigationslinks aus der lokalen Ausgabe erstellt, alle Seiten gerendert und Sprungziele geprüft. Die Datei enthält keine externen Vorschau-Links oder eingebetteten Videos. In Drive gespeichert und Prüfsumme abgeglichen. Der Drive-Connector unterstützt die gewünschte allgemeine Lesefreigabe per Link nicht. Datei bei der Prüfung privat. An interaktiver Vorschau, Hosting und Live-Seite wurde nichts geändert.
+
+## Live-Update der Bridge 1.9.3 vorbereitet
+
+Weitere Vorschauarbeiten auf Wunsch beendet. Die öffentliche Startseite lieferte mit und ohne LiteSpeed-Cache-Treffer HTTP 200, den bisherigen Menütext „Zum Gratis-Coaching“ und noch keinen Link „Transformationen“. Die installierte Versionsnummer ist anhand dieser Ausgabe nicht sicher bestimmbar. Die ZIP 1.9.3 entspricht der dokumentierten Prüfsumme und dem geprüften Quellstand. WordPress verlangt für den Upload eine Anmeldung. Noch keine Änderung am Live-System.
+
+Vor dem Ersetzen bisherige Version und Rücksicherung prüfen. Die enthaltene lokale MP4 ist nach Installation öffentlich abrufbar. Nur die Bridge ersetzen, keinen Content-Import auslösen. Complianz-Regeln neu speichern, LiteSpeed einschließlich optimierter Dateien und Hosting-Cache leeren. Danach Menü, Startseite, Über mich, Videos und Einwilligungsablauf ohne Anmeldung verifizieren.
