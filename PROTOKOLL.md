@@ -109,3 +109,9 @@ Die freigegebene ZIP 1.7.0 wurde privat in Google Drive gespeichert. SHA-256 sti
 5. Lokal mit der öffentlichen Ausgabe, dem PHP-Blocker von Complianz 7.5.9, simulierten WordPress-Einstellungen und externen Antworten geprüft. 11 Seiten bei 375 und 1440 px, 20 Einbettungen, Ablehnung, Zustimmung, erneuter Aufruf und Widerruf auf Seiten mit Medien. Platzhalter für alle vier Dienste einzeln getestet. 407 Layoutkombinationen bei 37 Breiten und 1.825 Kartenvergleiche ohne gemessenen Fehler. Navigation, Filter, Tabs, Slider, PHP, JavaScript und ZIP geprüft. Testskripte im Arbeitsverzeichnis work/release190.
 6. In WordPress die Bridge ersetzen, keinen Content-Import starten. Complianz-Dienste, veröffentlichten Banner, Platzhalter und Cookie- und Script Blocker prüfen, speichern. LiteSpeed einschließlich optimierter Dateien, dann Hostinger-Cache leeren. Live anonym vor und nach Einwilligung kontrollieren. Kein Live-Update durch Codex. Echte Videowiedergabe, Buchung und neue PageSpeed-Werte bleiben live zu prüfen.
 7. cw-theme-bridge-1.9.0.zip nach Freigabe privat in Drive gespeichert. SHA-256 abgeglichen (0e3695353d82a1d1f03581bd730d6491d7d5ab8213a8380759d4d08c390369ea).
+
+## Vorschau zur Bridge 1.9.0
+
+- Aus den elf lokal gerenderten Seiten eine eigenständige statische Vorschau mit lokalen Bildern, Schriften, Navigation und Complianz-Platzhaltern erstellt. Keine Änderungen am WordPress-System. Links und lokale Dateien geprüft. Die separate Vorschau ist mit noindex versehen und zunächst nur für den Eigentümer freigegeben.
+- Veröffentlichung durch den Vorschau-Dienst bestätigt. Die lokale Browser-Vorschau konnte wegen eines Verbindungsfehlers nicht gestartet werden. Die externen Dienste bleiben echt, daher keine Testbuchung auslösen.
+- Separate dreiseitige PDF mit bereits aufgenommenen Desktop- und Mobilansichten erstellt, gerendert und visuell kontrolliert. Keine Vorschau-URL im öffentlichen Protokoll hinterlegen.
