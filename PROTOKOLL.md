@@ -136,3 +136,7 @@ Die verschränkten Initialen wirkten zu sehr wie Graffiti. Orange und Schwarz be
 ## Bridge 1.9.3 – Start als normaler Menüpunkt
 
 „Home“ im Header in „Start“ umbenannt. Rahmen, eigene Farbe und Sonderabstände entfernt. Der Link zur Startseite behält die barrierefreie Kennzeichnung der aktiven Seite. Keine inhaltlichen Änderungen. Auf elf Seiten bei je 18 Breiten die Darstellung mit dem Nachbarlink verglichen, drei Klicktests zur Startseite und Test mit bestehendem WordPress-Menü bestanden. Private Vorschau aktualisiert und ZIP privat in Drive gespeichert. SHA-256 abgeglichen (d96a68ab826d76d4b91dec115ad6801b46731fe2059cb26f740a7bba368a29b1). Kein Live-Update. Arbeitsstand in work/release193.
+
+## PDF zur Bridge 1.9.3
+
+Eine zwölfseitige PDF-Vorschau mit internen Navigationslinks aus der lokalen Ausgabe erstellt, alle Seiten gerendert und Sprungziele geprüft. Die Datei enthält keine externen Vorschau-Links oder eingebetteten Videos. In Drive gespeichert und Prüfsumme abgeglichen. Der Drive-Connector unterstützt die gewünschte allgemeine Lesefreigabe per Link nicht. Datei bei der Prüfung privat. An interaktiver Vorschau, Hosting und Live-Seite wurde nichts geändert.
