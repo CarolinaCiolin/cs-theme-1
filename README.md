@@ -1,5 +1,9 @@
 # CS Theme 1
 
+**Christoph · 02/01/2027** — [Preparar o WordPress local e localizar os arquivos para edição](docs/wordpress-local.md). A Bridge 1.9.3 está em `plugins/cw-theme-bridge/`. O XML e as mídias do depoimento ficam fora do Git.
+
+## Histórico da primeira fase
+
 Tema WordPress reutilizável de Carolina Ciolin. Projeto piloto: Christoph Wimmersberger.
 
 ## Componentes

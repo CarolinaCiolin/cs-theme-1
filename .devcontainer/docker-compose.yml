@@ -7,6 +7,7 @@ services:
       db:
         condition: service_healthy
     environment:
+      WP_ENVIRONMENT_TYPE: local
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_USER: root
       WORDPRESS_DB_PASSWORD: ""
@@ -16,6 +17,7 @@ services:
       - ..:/workspaces/cs-theme-1
       - ../themes/cs-theme-1:/var/www/html/wp-content/themes/cs-theme-1
       - ../themes/cs-theme-1-christoph:/var/www/html/wp-content/themes/cs-theme-1-christoph
+      - ../plugins/cw-theme-bridge:/var/www/html/wp-content/plugins/cw-theme-bridge
       - ../plugins/cs-blocks:/var/www/html/wp-content/plugins/cs-blocks
     ports:
       - "8080:80"

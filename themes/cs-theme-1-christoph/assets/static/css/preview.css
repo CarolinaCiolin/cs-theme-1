@@ -419,3 +419,11 @@ details{border-bottom-color:#eadfd5}summary{color:var(--txt)}details p{color:#5b
 .home-preview #vor-ort .ct a:is(:hover,:focus-visible){background-color:rgba(255,232,212,.55);transform:none}
 .home-preview #vor-ort .ct a:hover:not(:focus-visible){outline:none}
 .home-preview #vor-ort .ct a:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+
+/* Regra da página inicial migrada do Personalizador. */
+@media (min-width: 901px) {
+    .home-preview .hero h1 {
+        font-size: clamp(32px, 3.8vw, 48px);
+        text-wrap: balance;
+    }
+}

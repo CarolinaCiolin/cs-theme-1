@@ -19,3 +19,10 @@ wp-content/uploads/
 *.sql.gz
 tmp/
 temp/
+
+# Arquivos locais de trabalho do WordPress e mídia fora do repositório
+/.local/
+*.[xX][mM][lL]
+*.wxr
+/plugins/cw-theme-bridge/assets/video/*
+!/plugins/cw-theme-bridge/assets/video/jana-1.html

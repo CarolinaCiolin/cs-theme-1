@@ -1,0 +1,261 @@
+.cwbridge-crumbs{font-size:.875rem;line-height:1.55;padding-block:12px;display:flex;flex-wrap:wrap;gap:8px;color:#555}
+.cwbridge-crumbs a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cwbridge-native{min-height:180px}
+#kontakt{scroll-margin-top:110px}
+.cw-consent-calendar,.booking-calendar-wrap{width:100%;min-width:0;height:600px;min-height:600px;overflow:hidden;border-radius:12px;background:#fffbf6}
+.cw-consent-calendar iframe,.booking-calendar-wrap>iframe{display:block;width:100%;height:100%;border:0}
+.contact-section .card .cw-consent-calendar {width:100%}
+/* Prevent WordPress group margins and blank provider placeholders from growing video cards. */
+.cw-consent-video,.video-frame{position:relative;width:100%;aspect-ratio:16/9;min-height:0;overflow:hidden;background:#17181a;border-radius:12px}
+.cw-consent-video>iframe,.video-frame>iframe{display:block;width:100%;height:100%;aspect-ratio:16/9;border:0}
+.cw-consent-video .cmplz-placeholder-parent,.video-frame .cmplz-placeholder-parent,
+#praxis .cmplz-placeholder-parent{position:relative;width:100%;aspect-ratio:16/9;height:auto!important;min-height:0!important;max-height:none;overflow:hidden}
+.cw-consent-video .cmplz-placeholder-element,.video-frame .cmplz-placeholder-element,
+#praxis .cmplz-placeholder-element{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:16/9;box-sizing:border-box}
+#praxis .praxis-track article>iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;max-width:100%;border:0}
+@media(max-width:600px){.cw-consent-calendar,.booking-calendar-wrap{height:590px;min-height:590px}}
+
+/* 1.4: original slider expects direct iframe children; consent introduces wrappers.
+   Enforce exactly one video height and never let plugin placeholders extend cards. */
+#praxis .praxis-track article {min-width:0!important;align-self:flex-start;box-sizing:border-box}
+#praxis .praxis-track article > :is(iframe,.cw-consent-video,.cw-embed-gate-wrap,.cmplz-placeholder-parent,.cmplz-blocked-content-container,.wp-block-html) {display:block;width:100%!important;max-width:100%!important;aspect-ratio:16/9!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0 0 16px!important;overflow:hidden;position:relative}
+#praxis .praxis-track article :is(iframe,.cmplz-placeholder-parent,.cmplz-placeholder-element,.cmplz-blocked-content-container) {max-width:100%!important;box-sizing:border-box}
+#praxis .praxis-track article > :is(.cw-consent-video,.cmplz-placeholder-parent,.cmplz-blocked-content-container) iframe {width:100%!important;height:100%!important;position:absolute;inset:0;border:0}
+#praxis .praxis-track article :is(.cmplz-placeholder-parent,.cmplz-blocked-content-container) {min-height:0!important;aspect-ratio:16/9!important}
+/* The actual YouTube embed occupies one 16:9 panel; no invisible 600px min-height. */
+.daniela-video .video-frame :is(.cmplz-placeholder-parent,.cmplz-blocked-content-container,.cw-consent-video){width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:16/9!important;overflow:hidden}
+.daniela-video .video-frame iframe{width:100%!important;height:100%!important;max-height:100%!important}
+/* Same actual Calendly iframe above and below, no empty WP converted widget. */
+.contact-section .card {min-width:0}
+.contact-section .card .cw-consent-calendar{width:100%!important;max-width:100%!important;min-height:600px;box-sizing:border-box}
+.contact-section .card .cw-consent-calendar iframe{width:100%!important;height:600px!important;display:block}
+@media (max-width:599px){#praxis .praxis-track article{min-width:0!important}#praxis .praxis-track article > :is(iframe,.cw-consent-video,.cmplz-placeholder-parent,.cmplz-blocked-content-container){height:auto!important;min-height:0!important}}
+
+/* Do not stretch shorter testimonials to the tallest consent placeholder. */
+#praxis .praxis-track{align-items:flex-start!important}
+#praxis .praxis-track>article.card{height:auto!important;align-self:flex-start!important}
+
+/* 1.5 mobile carousel: collapse hidden slides, cap consent and legacy wrappers. */
+#praxis .praxis-track {align-items:flex-start!important; height:auto!important; min-height:0!important;}
+#praxis .praxis-track > article[hidden] {display:none!important;}
+#praxis .praxis-track > article.card {height:auto!important;min-height:0!important;max-height:none!important;align-self:flex-start!important;}
+#praxis .praxis-track > article.card > :is(iframe, .cw-consent-video, .cw-embed-gate-wrap, .cmplz-placeholder-parent, .cmplz-blocked-content-container, .wp-block-html),
+#praxis .praxis-track > article.card .cmplz-placeholder-parent {
+ aspect-ratio:16/9!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:hidden!important;
+}
+#praxis .praxis-track > article.card > iframe {display:block!important;aspect-ratio:16/9!important;width:100%!important;height:auto!important;}
+#praxis .praxis-track > article.card :is(.cw-consent-video, .cw-embed-gate-wrap, .cmplz-placeholder-parent) > iframe {width:100%!important;height:100%!important;position:absolute;inset:0;}
+/* Imported Zoom videos: stable 16:9 space, independent of script blocker. */
+.cw-blog-video {position:relative;width:100%;aspect-ratio:16/9;min-height:0;overflow:hidden;border-radius:12px;background:#17181a;margin:22px 0;}
+.cw-blog-video > iframe {position:absolute;inset:0;width:100%;height:100%;border:0;}
+
+/* Restored Google Maps embed inside original training location card. */
+.location-map-card > .cw-training-map-frame,
+.location-map-card .cw-training-map-frame {display:block;width:100%;height:350px;max-width:100%;border:0;border-radius:16px;}
+.location-map-card .cmplz-placeholder-parent {width:100%;max-width:100%;min-height:320px;}
+@media (max-width:599px){.location-map-card .cw-training-map-frame{height:300px;}}
+
+/* The tab panels share an anonymous Gutenberg parent. */
+main.cwbridge-native .tabs .tp { margin-block-start:0; }
+main.cwbridge-native .ctl, main.cwbridge-native .dots { align-items:center; }
+main.cwbridge-native .tabs > *,main.cwbridge-native .about-grid > * { min-width:0; }
+#praxis .praxis-track {align-items:stretch!important}
+#praxis .praxis-track > article.card {align-self:stretch!important}
+@media(min-width:600px) and (max-width:1199px){
+  #praxis .praxis-track > article.card {flex-basis:100%}
+}
+main.cwbridge-native .track > blockquote {margin-block:0}
+main.cwbridge-native .location-map-card {overflow:hidden}
+main.cwbridge-native .location-card-address > span {margin-block-start:0}
+main.cwbridge-native .location-card-address > em {margin-block-start:4px}
+.site-footer .cwbridge-footer-extra,section.cwbridge-reach {display:none!important}
+
+/* Each embed owns its layout. Complianz controls the actual frame and notice. */
+.cw-embed {
+  display:block;position:relative;width:100%;min-width:0;max-width:100%;
+  box-sizing:border-box;overflow:hidden;padding:0;margin:0;
+}
+.cw-embed-video {aspect-ratio:16/9;height:auto!important;border-radius:12px}
+.cw-embed-calendar {height:100%;min-height:100%}
+body .location-section .map .cw-embed-map {
+  height:350px;background:transparent;padding:0;border-radius:0;
+}
+@media(max-width:599px){body .location-section .map .cw-embed-map {height:300px}}
+body main .cw-embed > .cmplz-placeholder-parent,
+body main .cw-embed iframe.cw-embed-frame,
+body main .location-section .map .cw-embed > .cmplz-placeholder-parent,
+body main #praxis .praxis-track article .cw-embed iframe.cw-embed-frame,
+body main .contact-section .card .cw-embed iframe.cw-embed-frame,
+body main .contact-section .card .cw-embed > .cmplz-placeholder-parent {
+  position:absolute;inset:0;display:block;width:100%!important;height:100%!important;
+  min-height:0!important;max-height:100%!important;margin:0;padding:0;border:0;
+  border-radius:0;box-sizing:border-box;
+}
+body main .cw-embed.cmplz-blocked-content-container,body main .cw-embed .cmplz-blocked-content-container {
+  padding:0!important;min-height:0!important;box-sizing:border-box;
+}
+body main .cw-embed .cmplz-blocked-content-notice {box-sizing:border-box;max-height:100%;overflow:auto}
+body .booking-calendar-wrap > p:empty {display:none}
+/* On small screens the site's banner CSS hides the native manage tab.
+   Keep the original control reachable only when Complianz marks it visible. */
+@media(max-width:768px){
+  #cmplz-manage-consent .cmplz-manage-consent.cmplz-show:not(.cmplz-hidden):not(.cmplz-dismissed) {
+    display:block;
+    --cmplz-manage-consent-offset:0px;
+  }
+}
+
+/* WordPress fixes the toolbar only above 600px. Leave normal visitors unchanged. */
+@media (min-width: 601px) {
+  body.admin-bar > header {
+    top: max(env(safe-area-inset-top, 0px), var(--wp-admin--admin-bar--height, 32px));
+  }
+}
+@media (min-width: 601px) and (max-width: 782px) {
+  body.admin-bar > header {
+    top: max(env(safe-area-inset-top, 0px), var(--wp-admin--admin-bar--height, 46px));
+  }
+}
+
+/* Copyright and design credit share a line when space permits. */
+.site-footer .site-footer-bottom {
+  justify-content:flex-start;
+  gap:6px 20px;
+}
+.site-footer-bottom .cw-design-credit { min-width:0; overflow-wrap:anywhere; }
+.site-footer .site-footer-bottom .cw-design-credit a {
+  display:inline; color:#fff; text-decoration:underline; text-underline-offset:3px;
+}
+.site-footer .site-footer-bottom .cw-design-credit a:is(:hover,:focus-visible) {color:#ff782f}
+
+/* The group processor restores component gaps. Let grid items shrink below
+   long German words instead of expanding a single column or the page. */
+main.cwbridge-native .wp-block-group:not(.is-layout-flow) > :where(.wp-block-group,figure,article,blockquote) {
+  min-inline-size:0;
+}
+main.cwbridge-native :where(.wp-block-group, h1, h2, h3, p, a, li, strong, .background-card-label) {
+  overflow-wrap:anywhere;
+
+}
+main.cwbridge-native :is(.benefit,.st,.tile,.fit-card,.background-card,.plan) :is(h3,.background-card-label,p) {
+  hyphens:auto;
+}
+main.cwbridge-native .blog-card > figure.blog-cover {
+  margin:0;
+  overflow:hidden;
+}
+main.cwbridge-native figure.blog-cover > img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+main.cwbridge-native figure.blog-cover-analysis > img {object-fit:contain}
+
+/* Share the icon, title and copy rows without assuming a fixed line count.
+   Only apply to complete card sets. A newly added child keeps the native layout. */
+@supports (grid-template-rows: subgrid) and selector(:has(*)) {
+  main.cwbridge-native :is(.benefit-grid, .steps, .background-cards, #erfahrung .grid3):not(:has(> * > :nth-child(4), > * > :nth-child(-n+2):last-child)) {
+    grid-auto-rows:auto;
+  }
+  main.cwbridge-native :is(.benefit-grid, .steps, .background-cards, #erfahrung .grid3):not(:has(> * > :nth-child(4), > * > :nth-child(-n+2):last-child)) > :is(.benefit,.st,.background-card,.tile) {
+    display:grid;
+    grid-row:span 3;
+    grid-template-rows:subgrid;
+    row-gap:0;
+    height:auto;
+    align-items:start;
+  }
+  main.cwbridge-native .fit-grid:not(:has(> * > :nth-child(3), > * > :nth-child(-n+1):last-child)) > .fit-card {
+    display:grid;
+    grid-row:span 2;
+    grid-template-rows:subgrid;
+    row-gap:0;
+    height:auto;
+    align-items:start;
+  }
+  main.cwbridge-native .blog-cards:not(:has(> .blog-card > :nth-child(3), .blog-card-body > :nth-child(5))) > .blog-card:not([hidden]) {
+    display:grid;
+    grid-row:span 5;
+    grid-template-rows:subgrid;
+    row-gap:0;
+  }
+  main.cwbridge-native .blog-cards:not(:has(> .blog-card > :nth-child(3), .blog-card-body > :nth-child(5))) > .blog-card > .blog-card-body {
+    display:grid;
+    grid-row:span 4;
+    grid-template-rows:subgrid;
+    row-gap:0;
+    justify-items:start;
+    align-items:start;
+  }
+  main.cwbridge-native .blog-card-body p {margin-top:0}
+}
+
+/* Price buttons can wrap. Match the tallest button in each visible row. */
+@supports (grid-template-rows: subgrid) and selector(:has(*)) {
+  main.cwbridge-native :is(.plans,.training-price-grid):not(:has(> .plan > :nth-child(5), > .plan > :nth-child(-n+3):last-child)) > .plan:not([hidden]) {
+    display:grid;
+    grid-row:span 4;
+    grid-template-rows:subgrid;
+    row-gap:0;
+    align-items:start;
+  }
+  main.cwbridge-native :is(.plans,.training-price-grid) > .plan > .btn {
+    align-self:stretch;
+    margin-top:0;
+  }
+}
+
+/* Header and booking area. */
+header .nav a.cw-brand{display:flex;align-items:center;flex:none;min-height:44px}
+header .nav .cw-brand img{display:block;width:199.5px;height:42px;max-width:100%;object-fit:contain;object-position:left center}
+header .nav a.cw-brand{max-width:calc(100% - 104px)}
+@media(min-width:1250px){
+  header .nav>nav ul{gap:clamp(12px,calc(2vw - 15px),16px);align-items:center}
+  header .nav>nav li a{font-size:clamp(14px,calc(.7vw + 4px),14.75px)}
+}
+@media(min-width:1250px) and (max-width:1399px){
+  header .nav .cw-brand img{width:42px;object-fit:cover;object-position:left}
+}
+#transformationen,#formular{scroll-margin-top:96px}
+main .cw-portrait{position:relative;overflow:hidden;width:min(100%,327px);aspect-ratio:9/16;min-width:0;border-radius:21px;background:#17181a;box-shadow:0 12px 32px rgb(61 40 24 / .13);justify-self:center}
+main .cw-portrait .cw-embed-video{width:100%;height:100%!important;aspect-ratio:9/16}
+main .cw-references{display:flex;justify-content:center;align-items:flex-start;gap:clamp(18px,3vw,42px);margin:0 auto 44px}
+main .cw-first-session{background:#fffbf6;color:#201b18;padding-block:clamp(48px,6vw,88px)}
+main .cw-first-session .wrap{display:grid;grid-template-columns:1.2fr minmax(360px, .8fr);gap:clamp(24px,5vw,68px);align-items:center}
+main .cw-first-session p{max-width:54ch;margin:1.15em 0;line-height:1.65;color:#45403b}
+main .cw-first-session .btn{margin-top:8px}
+@media(max-width:900px){main .cw-first-session .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){main .cw-references{flex-direction:column;align-items:center;gap:26px}}
+main .pricing-section .plan:not(.top) .amt small{color:#833308}
+main .pricing-section .plan.top .amt small{color:#211208}
+main .tabs .tb:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* Retain a comparison grid when there is space. Stack each row with its
+   actual column labels on narrow screens. */
+main .blog-table-wrap{position:relative;width:100%;max-width:100%;min-width:0;container-type:inline-size}
+main .blog-table-wrap table.cw-responsive{min-width:0;width:100%;table-layout:auto}
+main .blog-table-wrap .cw-responsive :is(th,td){
+  overflow-wrap:normal;word-break:normal;hyphens:manual;white-space:normal;
+  padding:13px 12px;line-height:1.55;vertical-align:top
+}
+main .blog-table-wrap .cw-responsive tbody th{min-width:11.5em}
+@container(max-width:800px){
+  main .blog-table-wrap .cw-responsive, main .blog-table-wrap .cw-responsive :is(tbody,tr,td,th){
+    display:block;min-width:0;width:100%;box-sizing:border-box
+  }
+  main .blog-table-wrap .cw-responsive thead{
+    position:absolute;width:100%;height:1px;overflow:hidden;clip-path:inset(50%);white-space:normal
+  }
+  main .blog-table-wrap .cw-responsive tbody th{
+    min-width:0;padding:16px;background:#fce7d5;color:#201b18;font-size:1.05rem
+  }
+  main .blog-table-wrap .cw-responsive tbody :is(td,th){overflow-wrap:break-word;hyphens:auto}
+  main .blog-table-wrap .cw-responsive tbody td{padding:14px 16px}
+  main .blog-table-wrap .cw-responsive td[data-cw-heading]::before{
+    content:attr(data-cw-heading);display:block;color:#833308;font-weight:750;margin:0 0 4px
+  }
+}
+@media(max-width:900px){
+  main .hero .wrap:has(> .cw-portrait){grid-template-columns:minmax(0,1fr);gap:24px}
+}
